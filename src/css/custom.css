@@ -2,31 +2,45 @@
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
  * work well for content-centric websites.
+ *
+ * 配色取自 Muse Dash：米白底 #f7f5ee、墨绿字 #1d211a、蓝色主色 #2f55e6、
+ * 暖黄点缀 #f8e27a、柔和粉彩 #e8edff / #e6efd5 / #fdeadd。
  */
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #ff6b6b;
-  --ifm-color-primary-dark: #ff5252;
-  --ifm-color-primary-darker: #ff3838;
-  --ifm-color-primary-darkest: #ff1f1f;
-  --ifm-color-primary-light: #ff8484;
-  --ifm-color-primary-lighter: #ff9e9e;
-  --ifm-color-primary-lightest: #ffb7b7;
+  --ifm-color-primary: #2f55e6;
+  --ifm-color-primary-dark: #2348c9;
+  --ifm-color-primary-darker: #1f3fa8;
+  --ifm-color-primary-darkest: #1a3488;
+  --ifm-color-primary-light: #5b7bf0;
+  --ifm-color-primary-lighter: #8aa5f5;
+  --ifm-color-primary-lightest: #c3d0fb;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(47, 85, 230, 0.08);
+  --ifm-background-color: #f7f5ee;
+  --ifm-background-surface-color: #fffdf7;
+  --ifm-font-color-base: #1d211a;
+  --ifm-heading-color: #1d211a;
+  --ifm-navbar-background-color: #fffdf7;
+  --ifm-footer-background-color: #1d211a;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #ff9e7d;
-  --ifm-color-primary-dark: #ff8559;
-  --ifm-color-primary-darker: #ff7847;
-  --ifm-color-primary-darkest: #ff5010;
-  --ifm-color-primary-light: #ffb7a1;
-  --ifm-color-primary-lighter: #ffc4b3;
-  --ifm-color-primary-lightest: #ffeae3;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #8aa5f5;
+  --ifm-color-primary-dark: #7d97ff;
+  --ifm-color-primary-darker: #6f8bff;
+  --ifm-color-primary-darkest: #5b7bf0;
+  --ifm-color-primary-light: #a9bcf8;
+  --ifm-color-primary-lighter: #c3d0fb;
+  --ifm-color-primary-lightest: #e8edff;
+  --ifm-background-color: #1d211a;
+  --ifm-background-surface-color: #2c3128;
+  --ifm-font-color-base: #f3f2ec;
+  --ifm-heading-color: #f3f2ec;
+  --ifm-navbar-background-color: #2c3128;
+  --docusaurus-highlighted-code-line-bg: rgba(138, 165, 245, 0.15);
 }
 
 /* Global styles */
@@ -43,7 +57,7 @@ a {
 /* Enhance button styles */
 .button {
   transition: all 0.3s ease;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: 600;
 }
 
@@ -54,7 +68,11 @@ a {
 
 /* Navbar improvements */
 .navbar {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 10px rgba(29, 33, 26, 0.06);
+}
+
+.navbar__logo img {
+  border-radius: 8px;
 }
 
 /* Footer improvements */
@@ -64,15 +82,15 @@ a {
 
 /* Card styles */
 .card {
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(29, 33, 26, 0.06);
   transition: all 0.3s ease;
   overflow: hidden;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(29, 33, 26, 0.1);
 }
 
 /* Typography improvements */
@@ -84,13 +102,20 @@ body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
+/* 文档正文：标题下加一点呼吸感 */
+.markdown h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
 /* Review handout styles */
 .review-hero {
   margin: 1rem 0 1.5rem;
   padding: 1.25rem;
-  border: 1px solid rgba(255, 107, 107, 0.18);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.08), rgba(255, 184, 77, 0.12));
+  border: 1px solid rgba(47, 85, 230, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(47, 85, 230, 0.07), rgba(248, 226, 122, 0.22));
 }
 
 .review-hero p {
@@ -107,10 +132,10 @@ body {
 
 .review-card {
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 0.9rem 1rem;
   background: var(--ifm-background-surface-color);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(29, 33, 26, 0.04);
 }
 
 .review-card strong {
@@ -126,13 +151,13 @@ body {
 }
 
 .review-highlight {
-  color: #d62828;
+  color: #8c2f1d;
   font-weight: 700;
 }
 
 [data-theme='dark'] .review-hero {
-  border-color: rgba(255, 158, 125, 0.28);
-  background: linear-gradient(135deg, rgba(255, 158, 125, 0.14), rgba(255, 207, 102, 0.1));
+  border-color: rgba(138, 165, 245, 0.3);
+  background: linear-gradient(135deg, rgba(138, 165, 245, 0.12), rgba(248, 226, 122, 0.08));
 }
 
 [data-theme='dark'] .review-card strong {
@@ -140,7 +165,7 @@ body {
 }
 
 [data-theme='dark'] .review-highlight {
-  color: #ff9b9b;
+  color: #f8e27a;
 }
 
 @media (max-width: 768px) {

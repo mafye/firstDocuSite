@@ -1,0 +1,127 @@
+.searchHeader {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.searchHeader h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.searchHeader p {
+  color: var(--ifm-color-emphasis-700);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.searchBox {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+.searchBox input {
+  flex: 1;
+  padding: 0.8rem 1.1rem;
+  font-size: 1.05rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  outline: none;
+}
+
+.searchBox input:focus {
+  box-shadow: 0 0 0 4px rgba(47, 85, 230, 0.15);
+}
+
+.hotWords {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.hotWords button {
+  margin: 0.2rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.hotWords button:hover {
+  background: var(--ifm-color-primary);
+  color: #fff;
+  border-color: var(--ifm-color-primary);
+}
+
+.notice {
+  text-align: center;
+  color: var(--ifm-color-emphasis-700);
+  max-width: 640px;
+  margin: 2rem auto;
+}
+
+.count {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.results {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.resultList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.resultItem a {
+  display: block;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 14px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resultItem a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 33, 26, 0.1);
+  text-decoration: none;
+}
+
+.resultCategory {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: rgba(47, 85, 230, 0.08);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.resultTitle {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.resultExcerpt {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ifm-color-emphasis-700);
+}

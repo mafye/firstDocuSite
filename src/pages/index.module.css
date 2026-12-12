@@ -1,64 +1,104 @@
 /**
  * CSS files with the .module.css suffix will be treated as CSS modules
  * and scoped locally.
+ * 配色取自 Muse Dash：米白底、墨绿字、蓝色主色、暖黄点缀、柔和粉彩卡片。
  */
 
 .heroBanner {
-  padding: 4rem 0;
+  padding: 3.5rem 0 3rem;
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff9e7d 100%);
-  color: white;
+  background:
+    radial-gradient(720px 320px at 85% -10%, rgba(47, 85, 230, 0.12), transparent 60%),
+    radial-gradient(640px 300px at 8% 110%, rgba(123, 162, 78, 0.16), transparent 60%),
+    linear-gradient(180deg, #fbf9f2 0%, #f7f5ee 100%);
+  color: #1d211a;
+}
+
+.heroLogo {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(47, 85, 230, 0.25);
+  margin-bottom: 1rem;
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 2rem;
+    padding: 2rem 1rem;
   }
+}
+
+.heroSearch {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 560px;
+  margin: 1.8rem auto 0;
+}
+
+.heroSearch input {
+  flex: 1;
+  padding: 0.75rem 1.1rem;
+  font-size: 1.05rem;
+  border: 2px solid #2f55e6;
+  border-radius: 12px;
+  background: #fffdf7;
+  color: #1d211a;
+  outline: none;
+}
+
+.heroSearch input:focus {
+  box-shadow: 0 0 0 4px rgba(47, 85, 230, 0.15);
 }
 
 .buttons {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 2rem;
+  margin-top: 1.6rem;
   gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.heroStats {
+  margin-top: 1.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  color: #5d6457;
+  font-size: 0.98rem;
+}
+
+.heroStats strong {
+  color: #1d211a;
 }
 
 .section {
-  padding: 4rem 0;
-}
-
-.sectionAlt {
-  background-color: #f8f9fa;
+  padding: 3.5rem 0;
 }
 
 .sectionCta {
-  background: linear-gradient(135deg, #ff9e7d 0%, #ffca99 100%);
-  color: white;
+  background: linear-gradient(135deg, #e8edff 0%, #f8e27a 130%);
+  color: #1d211a;
   text-align: center;
 }
 
 .sectionTitle {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 0.6rem;
   font-size: 2rem;
 }
 
 .sectionSubtitle {
   text-align: center;
   margin-bottom: 2rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  color: #5d6457;
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
-}
-
-.sectionContent {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
 }
 
 .callToAction {
@@ -73,81 +113,86 @@
 .updates {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
 .updateItem {
-  padding: 1.5rem;
-  border-radius: 8px;
-  background-color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.6rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(29, 33, 26, 0.06);
   transition: all 0.3s ease;
+  border: 1px solid rgba(29, 33, 26, 0.06);
 }
 
 .updateItem:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(29, 33, 26, 0.1);
 }
 
 .updateItem h3 {
-  margin-bottom: 0.5rem;
-  color: #3a3a3a;
+  margin-bottom: 0.3rem;
+}
+
+.cardMeta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2f55e6;
+  margin-bottom: 0.6rem;
 }
 
 .updateItem a {
   display: inline-block;
-  margin-top: 1rem;
+  margin-top: 0.8rem;
   font-weight: bold;
 }
 
-.testimonials {
+.tintBlue {
+  background-color: #e8edff;
+}
+
+.tintGreen {
+  background-color: #e6efd5;
+}
+
+.tintPeach {
+  background-color: #fdeadd;
+}
+
+.steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
-.testimonialItem {
-  padding: 1.5rem;
-  border-radius: 8px;
-  background-color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+.stepItem {
+  padding: 1.6rem;
+  border-radius: 16px;
+  background-color: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: 0 4px 16px rgba(29, 33, 26, 0.05);
 }
 
-.testimonialItem:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-.testimonialContent {
-  font-style: italic;
-  margin-bottom: 1rem;
-  color: #555;
-}
-
-.testimonialAuthor {
-  display: flex;
+.stepNum {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-}
-
-.testimonialAvatar {
-  width: 50px;
-  height: 50px;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 50%;
-  object-fit: cover;
+  background: #f8e27a;
+  color: #1d211a;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
-.testimonialAuthor h4 {
-  margin: 0;
-  font-size: 1rem;
-  color: #333;
+.stepItem h3 {
+  margin-bottom: 0.4rem;
 }
 
-.testimonialAuthor p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #666;
+.stepItem p {
+  margin-bottom: 0;
+  color: var(--ifm-color-emphasis-700);
 }

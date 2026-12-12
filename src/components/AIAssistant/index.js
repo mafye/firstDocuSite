@@ -19,7 +19,6 @@ export default function AIAssistant() {
   const apiKey = siteConfig.customFields.openrouterApiKey || 'default-key';
 
   // 添加调试日志
-  console.log('API 密钥设置状态:', apiKey ? '已设置' : '未设置');
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -48,7 +47,6 @@ export default function AIAssistant() {
       apiMessages.push(userMessage);
 
       // 在 fetch 调用前添加
-      console.log('使用的 API 密钥:', apiKey ? `${apiKey.substring(0, 10)}...` : '未设置');
       console.log('请求模型:', model);
       console.log('请求消息:', apiMessages);
 
@@ -87,7 +85,6 @@ export default function AIAssistant() {
         console.error('API 响应错误:', data);
       }
 
-      console.log('使用的 API Key:', apiKey ? apiKey.substring(0, 10) + '...' : '未设置');
       console.log('API 响应状态:', response.status);
       console.log('API 响应头:', Object.fromEntries([...response.headers]));
     } catch (error) {
