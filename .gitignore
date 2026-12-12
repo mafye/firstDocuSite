@@ -19,3 +19,5 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .env
+# Generated search index (built by npm run build)
+/static/search-index.json

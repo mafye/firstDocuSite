@@ -6,14 +6,11 @@ require('dotenv').config();
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
-// 在文件开头添加调试信息
-console.log('API Key:', process.env.OPENROUTER_API_KEY ? '已设置' : '未设置');
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: '葫芦学堂',
-  tagline: '知识的殿堂，智慧的源泉',
-  favicon: 'img/favicon.ico',
+  tagline: '小学生语文学习站 · 好词好句与期末复习，随查随用',
+  favicon: 'img/favicon.svg',
 
   // Set the production url of your site here
   url: 'https://first-docu-site.vercel.app',
@@ -55,13 +52,8 @@ const config = {
           editUrl:
             'https://github.com/mafye/firstDocuSite/tree/main/',
         },
-        blog: {
-          showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/mafye/firstDocuSite/tree/main/',
-        },
+        // 博客已下线：本站是学习资料站，不再保留 Docusaurus 示例博客。
+        blog: false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -73,11 +65,15 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/logo.svg',
+      colorMode: {
+        defaultMode: 'light',
+        respectPrefersColorScheme: false,
+      },
       navbar: {
         title: '葫芦学堂',
         logo: {
-          alt: '葫芦学堂 Logo',
+          alt: 'HULU · 葫芦学堂',
           src: 'img/logo.svg',
         },
         items: [
@@ -87,10 +83,10 @@ const config = {
             position: 'left',
             label: '课程文档',
           },
-          {to: '/blog', label: '学习博客', position: 'left'},
+          {to: '/search', label: '搜索', position: 'left'},
+          {to: '/ai-tools', label: 'AI 学习工具', position: 'left'},
           {to: '/about', label: '关于我们', position: 'left'},
           {to: '/contact', label: '联系我们', position: 'left'},
-          {to: '/ai-tools', label: 'AI 学习工具', position: 'left'},
           {
             href: 'https://github.com/mafye/firstDocuSite',
             label: 'GitHub',
@@ -102,36 +98,44 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: '学习资源',
+            title: '学习内容',
             items: [
               {
-                label: '课程介绍',
+                label: '课程首页',
                 to: '/docs/intro',
               },
               {
-                label: '入门指南',
-                to: '/docs/intro',
+                label: '好词好句集锦',
+                to: '/docs/category/小学生好词好句集锦',
               },
               {
-                label: '常见问题',
-                to: '/docs/intro',
+                label: '四上期末复习',
+                to: '/docs/category/四上期末复习',
+              },
+              {
+                label: '四下期末复习',
+                to: '/docs/category/四下期末复习',
               },
             ],
           },
           {
-            title: '社区',
+            title: '工具',
             items: [
               {
-                label: '学习论坛',
-                href: 'https://example.com/forum',
+                label: '站内搜索',
+                to: '/search',
               },
               {
-                label: '微信公众号',
-                href: 'https://example.com/wechat',
+                label: 'AI 学习工具',
+                to: '/ai-tools',
               },
               {
-                label: '知乎专栏',
-                href: 'https://zhihu.com',
+                label: '关于我们',
+                to: '/about',
+              },
+              {
+                label: '联系我们',
+                to: '/contact',
               },
             ],
           },
@@ -139,21 +143,17 @@ const config = {
             title: '更多',
             items: [
               {
-                label: '学习博客',
-                to: '/blog',
+                label: 'GitHub 仓库',
+                href: 'https://github.com/mafye/firstDocuSite',
               },
               {
-                label: '关于我们',
-                to: '/about',
-              },
-              {
-                label: '加入我们',
-                to: '/join',
+                label: '问题反馈',
+                href: 'https://github.com/mafye/firstDocuSite/issues',
               },
             ],
           },
         ],
-        copyright: `版权所有 © ${new Date().getFullYear()} 葫芦学堂. 基于 Docusaurus 构建.`,
+        copyright: `版权所有 © ${new Date().getFullYear()} 葫芦学堂 · 小学生语文学习站`,
       },
       prism: {
         theme: lightCodeTheme,

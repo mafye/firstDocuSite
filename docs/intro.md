@@ -2,46 +2,44 @@
 sidebar_position: 1
 ---
 
-# Tutorial Intro
+# 葫芦学堂 · 课程首页
 
-Let's discover **Docusaurus in less than 5 minutes**.
+欢迎来到**葫芦学堂**——一个为小学生整理的语文学习资料站。站里的内容分三大块，都可以直接打开看、免费查，不用注册。
 
-## Getting Started
+## 站里有什么
 
-Get started by **creating a new site**.
+### 📖 小学生好词好句集锦
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+写作文时卡住，就来这里找灵感。按主题分了 9 大篇章、200 多篇：
 
-### This is waht you'll need
+- **人物篇**——外貌、动作、语言、心理、性格描写
+- **描景篇**——四季晨昏、城乡景致、天文气象、锦绣山河
+- **记事篇**——漫谈家庭、社会观察、童心童趣、花季校园
+- **抒情篇**——生活感想、聆听自然、零星感悟
+- **状物篇**——动物、植物、建筑、用品工具、美食文化
+- **议论篇**——成长励志、自身修养
+- **想象文篇**——妙想未来、科幻世界、童话寓言
+- **应用文篇**——书信、日记、祝语
+- **读观有感篇**——读后感、观后感、游后感
 
-- [Node.js](https://nodejs.org/en/download/) version 16.14 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+每一篇都是「好词 + 好句」的搭配，看到合适的可以直接用到自己的作文里。
 
-## Generate a new site
+### 📝 四上期末复习
 
-Generate a new Docusaurus site using the **classic template**.
+四年级上册期末复习资料（沪教版），语文、数学知识点汇总，配有例题和「想一想」，考前按顺序过一遍。
 
-The classic template will automatically be added to your project after you run the command:
+### 📝 四下期末复习
 
-```bash
-npm init docusaurus@latest my-website classic
-```
+四年级下册语文复习：字词与园地、背诵默写、课文知识点，分课整理，适合每天复习一小块。
 
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
+## 怎么用本站
 
-The command also installs all necessary dependencies you need to run Docusaurus.
+1. **找内容**：顶部导航点「课程文档」，左侧目录按分类找；或者点「搜索」，输入关键词直接搜全站，比如搜「春天」「妈妈」「背诵」。
+2. **看一篇**：每篇内容都不长，适合每天读 1–2 篇，读到好句子可以抄到自己的积累本上。
+3. **用工具**：「AI 学习工具」里有智能学习助手和 AI 作文评改，写完作文可以对照着改——先自己思考，再看建议。
 
-## Start your site
+## 给家长的话
 
-Run the development server:
+本站是家长为孩子整理的学习资料，内容会持续补充。资料整理自小学语文课本与公开的学习资料，仅供学习参考；如果发现错漏，或者想加某个栏目，欢迎到 [GitHub 仓库](https://github.com/mafye/firstDocuSite/issues)提 Issue 反馈。
 
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+祝孩子们学得开心、写得顺手！
