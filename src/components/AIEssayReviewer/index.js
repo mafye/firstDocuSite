@@ -5,7 +5,7 @@ export default function AIEssayReviewer() {
   const [essay, setEssay] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [model, setModel] = useState('deepseek/deepseek-chat-v3-0324:free');
+  const [model, setModel] = useState('google/gemma-4-31b-it:free');
   const [essayType, setEssayType] = useState('narrative');
   const [grade, setGrade] = useState('middle');
 
@@ -96,8 +96,7 @@ ${essay}
             onChange={(e) => setModel(e.target.value)}
             className={styles.select}
           >
-            <option value="deepseek/deepseek-chat-v3-0324:free">DeepSeek Chat</option>
-            <option value="google/gemini-2.5-pro-exp-03-25:free">Google Gemini</option>
+            <option value="google/gemma-4-31b-it:free">Google Gemma</option>
           </select>
         </div>
         

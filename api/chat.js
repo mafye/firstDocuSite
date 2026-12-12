@@ -3,8 +3,7 @@
 // never sent to the browser. Prepared 2026-12-12; not yet deployed.
 
 const ALLOWED_MODELS = new Set([
-  'deepseek/deepseek-chat-v3-0324:free',
-  'google/gemini-2.5-pro-exp-03-25:free',
+  'google/gemma-4-31b-it:free',
 ]);
 
 const ALLOWED_ORIGINS = new Set([
