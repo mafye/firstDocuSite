@@ -10,7 +10,7 @@ export default function AIAssistant() {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [model, setModel] = useState('google/gemma-4-31b-it:free');
+  const [model, setModel] = useState('google/gemma-4-26b-a4b-it:free');
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -101,7 +101,7 @@ export default function AIAssistant() {
           onChange={(e) => setModel(e.target.value)}
           className={styles.modelSelect}
         >
-          <option value="google/gemma-4-31b-it:free">Google Gemma</option>
+          <option value="google/gemma-4-26b-a4b-it:free">Google Gemma</option>
         </select>
       </div>
 

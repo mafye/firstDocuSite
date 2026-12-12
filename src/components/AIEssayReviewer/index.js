@@ -5,7 +5,7 @@ export default function AIEssayReviewer() {
   const [essay, setEssay] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [model, setModel] = useState('google/gemma-4-31b-it:free');
+  const [model, setModel] = useState('google/gemma-4-26b-a4b-it:free');
   const [essayType, setEssayType] = useState('narrative');
   const [grade, setGrade] = useState('middle');
 
@@ -96,7 +96,7 @@ ${essay}
             onChange={(e) => setModel(e.target.value)}
             className={styles.select}
           >
-            <option value="google/gemma-4-31b-it:free">Google Gemma</option>
+            <option value="google/gemma-4-26b-a4b-it:free">Google Gemma</option>
           </select>
         </div>
         

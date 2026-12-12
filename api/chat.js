@@ -3,7 +3,7 @@
 // never sent to the browser. Prepared 2026-12-12; not yet deployed.
 
 const ALLOWED_MODELS = new Set([
-  'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
 ]);
 
 const ALLOWED_ORIGINS = new Set([
