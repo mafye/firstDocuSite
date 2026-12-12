@@ -86,16 +86,23 @@ module.exports = async function handler(req, res) {
         'X-OpenRouter-Title': 'Hulu Xuetang',
       },
       body: JSON.stringify({ model, messages, max_tokens: cappedMaxTokens }),
+      // Upstream free-tier models can hang; fail fast with clean JSON
+      // instead of letting Vercel kill the function at ~10s.
+      signal: AbortSignal.timeout(8000),
     });
 
     const data = await upstream.json().catch(() => null);
     if (!upstream.ok || !data) {
-      res.status(502).json({ error: 'AI service request failed' });
+      res.status(502).json({ error: 'AI service request failed', upstream_status: upstream.status });
       return;
     }
     res.status(200).json(data);
   } catch (error) {
-    res.status(502).json({ error: 'AI service request failed' });
+    const timedOut = error && error.name === 'TimeoutError';
+    res.status(502).json({
+      error: timedOut ? 'AI service timed out' : 'AI service request failed',
+      upstream_status: null,
+    });
   }
 };
 
