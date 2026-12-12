@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import styles from './styles.module.css';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 export default function AIEssayReviewer() {
   const [essay, setEssay] = useState('');
@@ -9,10 +8,6 @@ export default function AIEssayReviewer() {
   const [model, setModel] = useState('deepseek/deepseek-chat-v3-0324:free');
   const [essayType, setEssayType] = useState('narrative');
   const [grade, setGrade] = useState('middle');
-  
-  const { siteConfig } = useDocusaurusContext();
-  // 从环境变量获取 API 密钥，提供 ASCII 字符的备用值
-  const apiKey = siteConfig.customFields.openrouterApiKey || 'default-key';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,12 +33,11 @@ ${essay}
 
 请以评语的形式给出详细的分析和建议，语气要温和鼓励，同时指出问题并给出具体的修改建议。`;
 
-      // 调用 OpenRouter API
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      // 经站内服务端代理调用 AI（Key 不再进浏览器）
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey.trim()}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           model: model,

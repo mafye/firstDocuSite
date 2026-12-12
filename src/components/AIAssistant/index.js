@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styles from './styles.module.css';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 export default function AIAssistant() {
   const [messages, setMessages] = useState([
@@ -13,12 +12,6 @@ export default function AIAssistant() {
   const [isLoading, setIsLoading] = useState(false);
   const [model, setModel] = useState('deepseek/deepseek-chat-v3-0324:free');
   const messagesEndRef = useRef(null);
-
-  const { siteConfig } = useDocusaurusContext();
-  // 从环境变量获取 API 密钥，提供 ASCII 字符的备用值
-  const apiKey = siteConfig.customFields.openrouterApiKey || 'default-key';
-
-  // 添加调试日志
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -50,12 +43,11 @@ export default function AIAssistant() {
       console.log('请求模型:', model);
       console.log('请求消息:', apiMessages);
 
-      // 调用 OpenRouter API
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      // 经站内服务端代理调用 AI（Key 不再进浏览器）
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey.trim()}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({
           model: model,
