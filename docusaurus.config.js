@@ -61,21 +61,6 @@ const config = {
     ],
   ],
 
-  plugins: [
-    // PostHog 访问统计：token 和上报地址从环境变量读取（Vercel 项目环境变量），没配置时不启用。
-    ...(process.env.POSTHOG_PROJECT_TOKEN
-      ? [
-          [
-            'posthog-docusaurus',
-            {
-              apiKey: process.env.POSTHOG_PROJECT_TOKEN,
-              appUrl: process.env.POSTHOG_HOST || 'https://us.i.posthog.com',
-            },
-          ],
-        ]
-      : []),
-  ],
-
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -100,6 +85,7 @@ const config = {
           },
           {to: '/search', label: '搜索', position: 'left'},
           {to: '/ai-tools', label: 'AI 学习工具', position: 'left'},
+          {href: 'https://canvas.mazhiyao.cn', label: '教学画布', position: 'left'},
           {to: '/about', label: '关于我们', position: 'left'},
           {to: '/contact', label: '联系我们', position: 'left'},
           {
