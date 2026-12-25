@@ -75,6 +75,7 @@ const config = {
         logo: {
           alt: 'HULU · 葫芦学堂',
           src: 'img/logo.svg',
+          srcDark: 'img/logo-dark.svg',
         },
         items: [
           {
