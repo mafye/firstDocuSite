@@ -294,3 +294,7 @@
     transform: none;
   }
 }
+
+:global([data-theme='dark']) .heroLogo {
+  content: url('/img/logo-dark.svg');
+}
