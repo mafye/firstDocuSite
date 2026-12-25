@@ -72,7 +72,8 @@ a {
 }
 
 .navbar__logo img {
-  border-radius: 8px;
+  height: 2.4rem;
+  width: auto;
 }
 
 /* Footer improvements */
