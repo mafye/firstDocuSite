@@ -264,3 +264,10 @@ body {
     transform: none;
   }
 }
+
+/* 手机顶栏不要把桌面导航挤成竖排文字。菜单仍从左侧按钮打开。 */
+@media (max-width: 996px) {
+  .navbar__item.navbar__link {
+    display: none;
+  }
+}

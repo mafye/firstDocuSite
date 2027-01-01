@@ -162,8 +162,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  position: sticky;
-  bottom: 0.75rem;
+  position: static;
   padding: 0.9rem 1rem;
   border-radius: 22px;
   border: 3px solid rgba(47, 85, 230, 0.16);
@@ -675,8 +674,7 @@
     grid-template-columns: 1fr;
   }
   .startBar {
-    position: sticky;
-    bottom: 0.4rem;
+    position: static;
   }
   .primaryBtn,
   .secondaryBtn {
