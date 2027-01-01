@@ -198,8 +198,7 @@
 }
 
 .progressBar {
-  position: sticky;
-  top: calc(var(--ifm-navbar-height) + 0.4rem);
+  position: static;
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -488,8 +487,7 @@
 }
 
 .footerBar {
-  position: sticky;
-  bottom: 0.6rem;
+  position: static;
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
