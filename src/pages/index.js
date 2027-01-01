@@ -32,6 +32,14 @@ const CATEGORIES = [
     desc: '字词与园地、背诵默写、课文知识点，分课整理。每天复习一小块，期末不慌。',
     linkText: '开始复习',
   },
+  {
+    to: '/english-review',
+    tint: 'tintBlue',
+    title: '英语期末复习',
+    meta: '五年级上 · 一卷搞定 · 1160 题',
+    desc: '按单元、题型、知识点出题。阅读短文和题目整组练，答完当场看对错，适合期末冲刺。',
+    linkText: '开始练习',
+  },
 ];
 
 function HomepageHeader() {

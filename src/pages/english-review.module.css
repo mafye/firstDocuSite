@@ -1,0 +1,15 @@
+.page {
+  padding: 1.5rem 0 2rem;
+  background:
+    radial-gradient(680px 280px at 100% 0%, rgba(47, 85, 230, 0.08), transparent 55%),
+    radial-gradient(520px 240px at 0% 100%, rgba(123, 162, 78, 0.1), transparent 55%),
+    #f7f5ee;
+  min-height: 70vh;
+}
+
+:global([data-theme='dark']) .page {
+  background:
+    radial-gradient(680px 280px at 100% 0%, rgba(138, 165, 245, 0.12), transparent 55%),
+    radial-gradient(520px 240px at 0% 100%, rgba(123, 162, 78, 0.08), transparent 55%),
+    #0f141f;
+}

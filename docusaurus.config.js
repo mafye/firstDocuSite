@@ -86,6 +86,7 @@ const config = {
           },
           {to: '/search', label: '搜索', position: 'left'},
           {to: '/ai-tools', label: 'AI 学习工具', position: 'left'},
+          {to: '/english-review', label: '英语期末复习', position: 'left'},
           {href: 'https://canvas.mazhiyao.cn', label: '教学画布', position: 'left'},
           {to: '/about', label: '关于我们', position: 'left'},
           {to: '/contact', label: '联系我们', position: 'left'},
@@ -118,6 +119,10 @@ const config = {
                 label: '四下期末复习',
                 to: '/docs/category/四下期末复习',
               },
+              {
+                label: '英语期末复习',
+                to: '/english-review',
+              },
             ],
           },
           {
@@ -130,6 +135,10 @@ const config = {
               {
                 label: 'AI 学习工具',
                 to: '/ai-tools',
+              },
+              {
+                label: '英语期末复习',
+                to: '/english-review',
               },
               {
                 label: '关于我们',
