@@ -1,4 +1,5 @@
-import React, { useMemo, useState, useCallback } from "react";
+import React, { useMemo, useState, useCallback, useRef } from "react";
+import AnswerHistory, { HistoryError, saveAnswers } from "./AnswerHistory";
 import styles from "./styles.module.css";
 import {
   TYPE_LABELS,
@@ -7,6 +8,8 @@ import {
   drawPractice,
   countQuestions,
   rebuildWrongItems,
+  questions,
+  passages,
 } from "./questionBank";
 import {
   answerMode,
@@ -261,6 +264,18 @@ export default function EnglishPaperQuiz() {
   const [answers, setAnswers] = useState({}); // id -> value
   const [checked, setChecked] = useState({}); // id -> true
   const [selfMarks, setSelfMarks] = useState({}); // id -> true/false
+  const recorded = useRef(new Set());
+
+  const recordChecked = (next, marks = selfMarks) => {
+    const entries = [];
+    for (const q of flatQuestions) {
+      if (next[q.id] && !recorded.current.has(q.id)) {
+        recorded.current.add(q.id);
+        entries.push({ q, value: answers[q.id] || "", correct: isAnswerCorrect(q, answers[q.id], marks[q.id]) });
+      }
+    }
+    saveAnswers(entries);
+  };
 
   const filter = useMemo(
     () => ({
@@ -307,6 +322,7 @@ export default function EnglishPaperQuiz() {
 
   const startPractice = useCallback(
     (nextItems, nextLabel, nextMode) => {
+      recorded.current = new Set();
       setItems(nextItems);
       setLabel(nextLabel);
       setMode(nextMode);
@@ -344,6 +360,7 @@ export default function EnglishPaperQuiz() {
     } else if (!hasAnswer(q, answers[q.id], selfMarks[q.id])) {
       return;
     }
+    recordChecked(Object.assign({}, checked, { [q.id]: true }));
     setChecked((prev) => Object.assign({}, prev, { [q.id]: true }));
   };
 
@@ -353,6 +370,7 @@ export default function EnglishPaperQuiz() {
       if (next[q.id]) continue;
       if (hasAnswer(q, answers[q.id], selfMarks[q.id])) next[q.id] = true;
     }
+    recordChecked(next);
     setChecked(next);
   };
 
@@ -362,6 +380,7 @@ export default function EnglishPaperQuiz() {
     for (const q of flatQuestions) {
       if (!next[q.id] && hasAnswer(q, answers[q.id], selfMarks[q.id])) next[q.id] = true;
     }
+    recordChecked(next);
     setChecked(next);
     setPhase("summary");
     if (typeof window !== "undefined") {
@@ -384,6 +403,32 @@ export default function EnglishPaperQuiz() {
     startPractice(rebuilt, "错题重练 · " + countQuestions(rebuilt) + " 题", "redo");
   };
 
+  const markSelf = (q, ok) => {
+    if (checked[q.id]) return;
+    const marks = Object.assign({}, selfMarks, { [q.id]: ok });
+    recordChecked(Object.assign({}, checked, { [q.id]: true }), marks);
+    setSelfMarks((prev) => Object.assign({}, prev, { [q.id]: ok }));
+    setChecked((prev) => Object.assign({}, prev, { [q.id]: true }));
+  };
+
+  const retrySaved = (ids) => {
+    const wanted = new Set(ids);
+    const allItems = [];
+    questions.forEach((q) => {
+      if (!q.group_id && wanted.has(q.id)) allItems.push({ kind: "single", question: q });
+    });
+    passages.forEach((p) => {
+      const grouped = p.question_ids
+        .filter((id) => wanted.has(id))
+        .map((id) => questions.find((q) => q.id === id))
+        .filter(Boolean);
+      if (grouped.length) allItems.push({ kind: "group", passage: p, questions: grouped });
+    });
+    if (allItems.length) {
+      startPractice(allItems, "历史错题 · " + countQuestions(allItems) + " 题", "redo");
+    }
+  };
+
   let qIndex = 0;
 
   return (
@@ -397,6 +442,16 @@ export default function EnglishPaperQuiz() {
           每题答完可当场核对，也可以「检查本页」。阅读、完形、补全对话等共用原文的题目会整组出现。
         </p>
       </div>
+
+      {phase === "setup" ? (
+        <AnswerHistory
+          questions={questions}
+          passages={passages}
+          Stem={Stem}
+          unitLabel={unitLabel}
+          onRetry={retrySaved}
+        />
+      ) : <HistoryError />}
 
       {phase === "setup" ? (
         <section className={styles.setup}>
@@ -550,10 +605,7 @@ export default function EnglishPaperQuiz() {
                         onChange={(v) => setAnswer(q.id, v)}
                         checked={!!checked[q.id]}
                         selfMark={selfMarks[q.id] == null ? null : selfMarks[q.id]}
-                        onSelfMark={(ok) => {
-                          setSelfMarks((prev) => Object.assign({}, prev, { [q.id]: ok }));
-                          setChecked((prev) => Object.assign({}, prev, { [q.id]: true }));
-                        }}
+                        onSelfMark={(ok) => markSelf(q, ok)}
                         onCheckOne={() => checkOne(q)}
                       />
                     </div>
@@ -572,10 +624,7 @@ export default function EnglishPaperQuiz() {
                       onChange={(v) => setAnswer(q.id, v)}
                       checked={!!checked[q.id]}
                       selfMark={selfMarks[q.id] == null ? null : selfMarks[q.id]}
-                      onSelfMark={(ok) => {
-                        setSelfMarks((prev) => Object.assign({}, prev, { [q.id]: ok }));
-                        setChecked((prev) => Object.assign({}, prev, { [q.id]: true }));
-                      }}
+                      onSelfMark={(ok) => markSelf(q, ok)}
                       onCheckOne={() => checkOne(q)}
                     />
                   );
