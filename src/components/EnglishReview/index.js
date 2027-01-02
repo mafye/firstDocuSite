@@ -1,10 +1,13 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import AnswerHistory, { HistoryError, saveAnswers } from "./AnswerHistory";
 import {
   bankMeta,
   countQuestionsInItems,
   drawFromWrongIds,
   drawPractice,
   unitLabel,
+  questions,
+  passages,
 } from "./bank";
 import { answerMode, answerText, gradeQuestion } from "./grade";
 import QuestionView from "./QuestionView";
@@ -33,6 +36,7 @@ export default function EnglishReview() {
   const [checkedSteps, setCheckedSteps] = useState(() => new Set());
   const [results, setResults] = useState([]);
   const [sessionLabel, setSessionLabel] = useState("");
+  const recorded = useRef(new Set());
 
   const filter = useMemo(
     () => ({
@@ -52,6 +56,7 @@ export default function EnglishReview() {
   };
 
   const resetRuntime = () => {
+    recorded.current = new Set();
     setAnswers({});
     setSelfMarks({});
     setCheckedSteps(new Set());
@@ -96,6 +101,14 @@ export default function EnglishReview() {
             题库共 <strong>{meta.total}</strong> 题 · <strong>{meta.passageCount}</strong> 篇共用原文
           </p>
         </header>
+
+        <AnswerHistory
+          questions={questions}
+          passages={passages}
+          Stem={Stem}
+          unitLabel={unitLabel}
+          onRetry={(ids) => startPractice(drawFromWrongIds(ids), "历史错题重练")}
+        />
 
         <section className={styles.card}>
           <h2 className={styles.sectionTitle}>1. 选单元</h2>
@@ -298,7 +311,16 @@ export default function EnglishReview() {
   const doneCount = results.length;
   const stepProgress = ((phase.step + (checked ? 0.5 : 0)) / phase.items.length) * 100;
 
+  const record = (q, ok) => {
+    if (recorded.current.has(q.id)) return;
+    recorded.current.add(q.id);
+    saveAnswers([{ q, value: answers[q.id] || "", correct: ok }]);
+  };
+
   const submitStep = () => {
+    qs.forEach((q) => {
+      if (answerMode(q) !== "self") record(q, gradeQuestion(q, answers[q.id] || ""));
+    });
     setCheckedSteps((prev) => new Set(prev).add(phase.step));
   };
 
@@ -325,6 +347,7 @@ export default function EnglishReview() {
 
   return (
     <div className={styles.panel}>
+      <HistoryError />
       <div className={styles.progressWrap} aria-label="练习进度">
         <div className={styles.progressMeta}>
           <span>{phase.label}</span>
@@ -368,7 +391,7 @@ export default function EnglishReview() {
             onChange={(v) => setAnswers((prev) => ({ ...prev, [q.id]: v }))}
             checked={checked}
             selfMark={selfMarks[q.id] === undefined ? null : selfMarks[q.id]}
-            onSelfMark={(ok) => setSelfMarks((prev) => ({ ...prev, [q.id]: ok }))}
+            onSelfMark={(ok) => { record(q, ok); setSelfMarks((prev) => ({ ...prev, [q.id]: ok })); }}
           />
         ))}
       </div>
@@ -401,7 +424,7 @@ export default function EnglishReview() {
           type="button"
           className={styles.linkBtn}
           onClick={() => {
-            if (typeof window !== "undefined" && window.confirm("确定退出这组练习？进度不会保存。")) {
+            if (typeof window !== "undefined" && window.confirm("确定退出这组练习？已批改的答题记录会保留，下次可以继续看。")) {
               resetRuntime();
               setPhase({ status: "setup" });
             }
